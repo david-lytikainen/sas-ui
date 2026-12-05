@@ -34,6 +34,7 @@ const ViewRegisteredUsers = ({ open, event, onClose }: ViewRegisteredUsersProps)
   const [registeredUsers, setRegisteredUsers] = useState<RegisteredUser[]>([]);
   const [filteredRegisteredUsers, setFilteredRegisteredUsers] = useState<RegisteredUser[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
+  const [showAllUsers, setShowAllUsers] = useState(true);
   const [showCheckedInUsers, setShowCheckedInUsers] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [checkingInUserId, setCheckingInUserId] = useState<number | null>(null);
@@ -41,6 +42,8 @@ const ViewRegisteredUsers = ({ open, event, onClose }: ViewRegisteredUsersProps)
 
   const canExport = isAdmin() || (isOrganizer() && !!event && Number(event.creator_id) === Number(user?.id));
   const canManage = isAdmin() || isOrganizer();
+
+  const isMobile = window.innerWidth < 576;
 
   const loadRegisteredUsers = async (currentEvent: Event) => {
     const response = await eventsApi.getEventAttendees(currentEvent.id.toString());
@@ -160,7 +163,7 @@ const ViewRegisteredUsers = ({ open, event, onClose }: ViewRegisteredUsersProps)
     }
   };
 
-  const visibleRegisteredUsers = filteredRegisteredUsers.filter((attendee) => (attendee.status === 'Checked In') === showCheckedInUsers);
+  const visibleRegisteredUsers = showCheckedInUsers ? filteredRegisteredUsers.filter((attendee) => (attendee.status === 'Checked In') === showCheckedInUsers) : filteredRegisteredUsers;
 
   const handleEmailAttendees = () => {
     if (!event || registeredUsers.length === 0) {
@@ -189,18 +192,21 @@ const ViewRegisteredUsers = ({ open, event, onClose }: ViewRegisteredUsersProps)
         )}
         {registeredUsers.length > 0 ? (
           <>
-            <div className="mb-3 px-2 px-sm-0">
-              <div className="my-2 w-100">
+            <div className="px-2 px-sm-0">
+              <div className="mt-2 w-100">
                 <label className="d-block">
                   <input className="form-control" placeholder="Search by name" value={searchTerm} onChange={handleSearchChange} />
                 </label>
               </div>
             </div>
-            <div className="d-flex align-items-center mb-1">
-              <p className="text-body-secondary small mb-0"> Showing {visibleRegisteredUsers.length} of {registeredUsers.length} users </p>
-              <button type="button" onClick={() => setShowCheckedInUsers((show) => !show)} className={`btn ms-2 rounded-pill ${showCheckedInUsers ? 'btn-primary' : 'btn-outline-secondary'}`}>
-                Show checked in attendees
+            <div className="d-flex align-items-center mt-1 mb-3">
+              <button type="button" onClick={() => { setShowAllUsers(true); setShowCheckedInUsers(false); }} className={`btn ms-2 rounded-pill ${showAllUsers ? 'btn-primary' : 'btn-outline-secondary'}`}>
+                All
               </button>
+              <button type="button" onClick={() => { setShowAllUsers(false); setShowCheckedInUsers(true); }} className={`btn ms-2 rounded-pill ${showCheckedInUsers ? 'btn-primary' : 'btn-outline-secondary'}`}>
+                Checked In
+              </button>
+              <p className="text-body-secondary small mb-0 ms-2"> Showing {visibleRegisteredUsers.length} of {registeredUsers.length} users </p>
             </div>
             
             <div className="table-responsive">
@@ -215,18 +221,14 @@ const ViewRegisteredUsers = ({ open, event, onClose }: ViewRegisteredUsersProps)
                     <th>
                       <strong>Name</strong>
                     </th>
-                    <th>
-                      <strong>Email</strong>
-                    </th>
-                    <th>
-                      <strong>Check-in Time</strong>
-                    </th>
-                    <th>
-                      <strong>Registered</strong>
-                    </th>
-                    <th>
-                      <strong>Gender</strong>
-                    </th>
+                    {!isMobile && (
+                      <>
+                        <th><strong>Email</strong></th>
+                        <th><strong>Check-in Time</strong></th>
+                        <th><strong>Registered</strong></th>
+                        <th><strong>Gender</strong></th>
+                      </>
+                    )}
                     <th className="text-center">
                       <strong>Age</strong>
                     </th>
@@ -243,10 +245,14 @@ const ViewRegisteredUsers = ({ open, event, onClose }: ViewRegisteredUsersProps)
                         </td>
                       )}
                       <td>{user.name}</td>
-                      <td className="text-break">{user.email}</td>
-                      <td>{user.check_in_date ? formatTableDateTime(user.check_in_date) : 'Not checked in'}</td>
-                      <td>{user.registration_date ? formatTableDateTime(user.registration_date) : 'N/A'}</td>
-                      <td>{user.gender}</td>
+                      {!isMobile && (
+                        <>
+                          <td className="text-break">{user.email}</td>
+                          <td>{user.check_in_date ? formatTableDateTime(user.check_in_date) : 'Not checked in'}</td>
+                          <td>{user.registration_date ? formatTableDateTime(user.registration_date) : 'N/A'}</td>
+                          <td>{user.gender}</td>
+                        </>
+                      )}
                       <td className="text-center">{user.age}</td>
                     </tr>
                   ))}
