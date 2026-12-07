@@ -106,6 +106,8 @@ const EventList = () => {
   const organizerSetupComplete = !!user?.stripe_connect_onboarding_complete;
   const canCreateEvents = !!user && (isAdmin() || (isOrganizer() && organizerSetupComplete));
 
+  const isMobile = window.innerWidth < 576;
+
   useEffect(() => {
     const requestedView = searchParams.get('view');
     if (requestedView === 'all' || requestedView === 'my' || requestedView === 'create') {
@@ -374,11 +376,11 @@ const EventList = () => {
 
         <div hidden={!isExpanded}>
           <div className="mt-2 d-flex flex-column gap-2">
-            <button type="button" onClick={() => { setSelectedEventForRegisteredUsers(event); setViewRegisteredUsersDialogOpen(true); }} className="rounded btn btn-outline-primary btn-sm w-100 mt-1 py-1" ><span className="me-2">{<i className="fa-solid fa-square-check"></i>}</span>Check In Attendees</button>
-            {Number(event.price_per_person) > 0 && event.status === 'Registration Open' && <button type="button" onClick={() => { setSelectedEventForWalkIn(event); setWalkInDialogOpen(true); }} className="rounded btn btn-outline-primary btn-sm w-100 py-1"><span className="me-2"><i className="fa-solid fa-user-plus" /></span>Add Walk-in Attendee</button>}
-            {!!event.waitlist_count && <button type="button" onClick={() => { setSelectedEventForWaitlistUsers(event); setViewWaitlistDialogOpen(true); }} className="rounded btn btn-outline-primary btn-sm w-100 py-1" ><span className="me-2">{<i className="fa-solid fa-list" aria-hidden="true" />}</span>View Waitlist</button>}
-            {(event.status === 'In Progress' || event.status === 'Completed') && (<button type="button" onClick={() => { setSelectedEventForAllSchedules(event); setViewAllSchedulesDialogOpen(true); }} className="rounded btn btn-outline-primary btn-sm w-100 py-1" ><span className="me-2">{<i className="fa-solid fa-eye" aria-hidden="true" />}</span>View All Pairings</button>)}
-            <button type="button" onClick={() => (event.status === 'In Progress' ? setEventToRegenerate(event) : handleStartEventClick(event))} disabled={event.status === 'Completed'} className="rounded btn btn-outline-primary btn-sm w-100 py-1" ><span className="me-2">{<i className="fa-solid fa-play" aria-hidden="true" />}</span>{event.status === 'In Progress' ? 'Re-generate Pairings' : 'Generate Pairings'}</button>
+            <button type="button" onClick={() => { setSelectedEventForRegisteredUsers(event); setViewRegisteredUsersDialogOpen(true); }} className={(isMobile ? `py-2 ` : ``) + `rounded btn btn-outline-primary btn-sm w-100 mt-1 py-1`} ><span className="me-2">{<i className="fa-solid fa-square-check"></i>}</span>Check In Attendees</button>
+            {Number(event.price_per_person) > 0 && event.status === 'Registration Open' && <button type="button" onClick={() => { setSelectedEventForWalkIn(event); setWalkInDialogOpen(true); }} className={(isMobile ? `py-2 ` : ``) + `rounded btn btn-outline-primary btn-sm w-100 py-1`}><span className="me-2"><i className="fa-solid fa-user-plus" /></span>Add Walk-in Attendee</button>}
+            {!!event.waitlist_count && <button type="button" onClick={() => { setSelectedEventForWaitlistUsers(event); setViewWaitlistDialogOpen(true); }} className={(isMobile ? `py-2 ` : ``) + `rounded btn btn-outline-primary btn-sm w-100 py-1`} ><span className="me-2">{<i className="fa-solid fa-list" aria-hidden="true" />}</span>View Waitlist</button>}
+            {(event.status === 'In Progress' || event.status === 'Completed') && (<button type="button" onClick={() => { setSelectedEventForAllSchedules(event); setViewAllSchedulesDialogOpen(true); }} className={(isMobile ? `py-2 ` : ``) + `rounded btn btn-outline-primary btn-sm w-100 py-1`} ><span className="me-2">{<i className="fa-solid fa-eye" aria-hidden="true" />}</span>View All Pairings</button>)}
+            <button type="button" onClick={() => (event.status === 'In Progress' ? setEventToRegenerate(event) : handleStartEventClick(event))} disabled={event.status === 'Completed'} className={(isMobile ? `py-2 ` : ``) + `rounded btn btn-outline-primary btn-sm w-100 py-1`} ><span className="me-2">{<i className="fa-solid fa-play" aria-hidden="true" />}</span>{event.status === 'In Progress' ? 'Re-generate Pairings' : 'Generate Pairings'}</button>
           </div>
         </div>
       </>

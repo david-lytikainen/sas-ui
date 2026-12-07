@@ -240,7 +240,7 @@ const ViewRegisteredUsers = ({ open, event, onClose }: ViewRegisteredUsersProps)
                       {canManage && (
                         <td className="text-center">
                           {user.status !== 'Checked In' && (
-                            <button type="button" onClick={() => setUserToCheckIn(user)} disabled={checkingInUserId === user.id} className="text-nowrap btn btn-primary btn-sm" > {checkingInUserId === user.id ? 'Checking In...' : 'Check In'} </button>
+                            <button type="button" onClick={() => setUserToCheckIn(user)} disabled={checkingInUserId === user.id} className="text-nowrap btn btn-success btn-sm" > {checkingInUserId === user.id ? 'Checking In...' : 'Check In'} </button>
                           )}
                         </td>
                       )}
