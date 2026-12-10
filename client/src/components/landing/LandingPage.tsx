@@ -58,12 +58,12 @@ const LandingPage: React.FC = () => {
       <div className="container py-4 mb-5">
         <div className="ratio ratio-16x9 rounded overflow-hidden shadow-sm" onPointerDown={(event) => { swipeStartX.current = event.clientX; }} onPointerUp={(event) => handleSwipeEnd(event.clientX)} onPointerCancel={() => { swipeStartX.current = null; }} style={{ touchAction: 'pan-y' }}>
           {images.map((image, index) => (
-            <img key={image.src} src={image.src} alt={image.alt} aria-hidden={index !== currentImageIndex} className={`object-fit-cover fade ${index === currentImageIndex ? 'show z-2' : 'z-1'}`} style={{ transitionDuration: '0.8s' }} />
+            <img className={`object-fit-cover fade ${index === currentImageIndex ? 'show z-2' : 'z-1'}`} key={image.src} src={image.src} alt={image.alt} aria-hidden={index !== currentImageIndex} style={{ transitionDuration: '0.8s' }} />
           ))}
         </div>
         <div className="d-flex justify-content-center">
           {images.map((_, index) => (
-            <button key={index} type="button" className={`btn btn-link ${currentImageIndex === index ? 'text-primary' : 'text-body-secondary'}`} disabled={isTransitioning} onClick={() => { setCurrentImageIndex(index); setIsTransitioning(true); setTimeout(() => setIsTransitioning(false), 500); }} >
+            <button className={`btn btn-link ${currentImageIndex === index ? 'text-primary' : 'text-body-secondary'}`} key={index} type="button" disabled={isTransitioning} onClick={() => { setCurrentImageIndex(index); setIsTransitioning(true); setTimeout(() => setIsTransitioning(false), 500); }} >
               <i className="fa-solid fa-circle fa-xs" />
             </button>
           ))}

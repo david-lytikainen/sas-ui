@@ -117,7 +117,7 @@ const MySchedule = ({ event, currentRound }: MyScheduleProps) => {
 
   return (
     <>
-      <button type="button" aria-expanded={expanded} onClick={() => setExpanded((prev) => !prev)} className="btn btn-link text-body text-decoration-none text-start w-100 mt-2 pt-2 d-flex align-items-center justify-content-between">
+      <button className="btn btn-link text-body text-decoration-none text-start w-100 mt-2 pt-2 d-flex align-items-center justify-content-between" type="button" aria-expanded={expanded} onClick={() => setExpanded((prev) => !prev)}>
         <div className="d-flex align-items-center gap-2">
           <i className="fa-solid fa-list text-body-secondary" aria-hidden="true" />
           <p className="text-body-secondary mb-0 small">My Schedule</p>
@@ -143,7 +143,7 @@ const MySchedule = ({ event, currentRound }: MyScheduleProps) => {
                 if (!speedDate || !speedDate.partner_id) {
                   return (
                     event.status !== 'Completed' && (
-                      <div key={`break-round-${roundNum}`} className={cardClass}>
+                      <div className={cardClass} key={`break-round-${roundNum}`}>
                         <div className="align-items-center row g-3">
                           <div className="col-12">
                             <div className="fw-bold mb-1 small mb-2">Round {roundNum} — Break Round</div>
@@ -155,7 +155,7 @@ const MySchedule = ({ event, currentRound }: MyScheduleProps) => {
                 }
 
                 return (
-                  <div key={speedDate.event_speed_date_id || `round-${roundNum}`} className={cardClass}>
+                  <div className={cardClass} key={speedDate.event_speed_date_id || `round-${roundNum}`}>
                     <div className="align-items-center row g-3">
                       <div className="col-12">
                         <div className="fw-bold mb-1 small mb-2"> {event.status !== 'Completed' ? `Round ${speedDate.round}` : speedDate.partner_name} </div>
@@ -170,8 +170,8 @@ const MySchedule = ({ event, currentRound }: MyScheduleProps) => {
                             {event.status === 'Completed' && <p className="text-primary mt-1 fw-medium mb-0 small">{getMatchMessage(speedDate)}</p>}
                             {event.status === 'Completed' && speedDate.match && (
                               <div className="d-flex align-items-center mt-1">
-                                <span onClick={() => handleCopyEmail(speedDate.partner_email)} className="d-inline-flex align-items-center text-body-secondary" >
-                                  <button type="button" aria-label="Copy email" className="p-1 me-2 btn btn-outline-secondary btn-sm">
+                                <span className="d-inline-flex align-items-center text-body-secondary" onClick={() => handleCopyEmail(speedDate.partner_email)} >
+                                  <button className="p-1 me-2 btn btn-outline-secondary btn-sm" type="button" aria-label="Copy email">
                                     <i className="fa-solid fa-copy" aria-hidden="true" />
                                   </button>
                                   {speedDate.partner_email}
@@ -181,8 +181,8 @@ const MySchedule = ({ event, currentRound }: MyScheduleProps) => {
                           </div>
                           {event.status !== 'Completed' && speedDate.event_speed_date_id && (
                             <div className="d-flex gap-2 ms-3 position-relative">
-                              <button type="button" aria-pressed={attendeeSpeedDateSelections[speedDate.event_speed_date_id]?.interested === true} className={`px-3 py-1 btn btn-sm ${attendeeSpeedDateSelections[speedDate.event_speed_date_id]?.interested === true ? 'btn-success' : 'btn-outline-success'}`} onClick={() => handleSelectionChange(speedDate.event_speed_date_id, true)} > Yes </button>
-                              <button type="button" aria-pressed={attendeeSpeedDateSelections[speedDate.event_speed_date_id]?.interested === false} className={`px-3 py-1 btn btn-sm ${attendeeSpeedDateSelections[speedDate.event_speed_date_id]?.interested === false ? 'btn-danger' : 'btn-outline-danger'}`} onClick={() => handleSelectionChange(speedDate.event_speed_date_id, false)} > No </button>
+                              <button className={`px-3 py-1 btn btn-sm ${attendeeSpeedDateSelections[speedDate.event_speed_date_id]?.interested === true ? 'btn-success' : 'btn-outline-success'}`} type="button" aria-pressed={attendeeSpeedDateSelections[speedDate.event_speed_date_id]?.interested === true} onClick={() => handleSelectionChange(speedDate.event_speed_date_id, true)} > Yes </button>
+                              <button className={`px-3 py-1 btn btn-sm ${attendeeSpeedDateSelections[speedDate.event_speed_date_id]?.interested === false ? 'btn-danger' : 'btn-outline-danger'}`} type="button" aria-pressed={attendeeSpeedDateSelections[speedDate.event_speed_date_id]?.interested === false} onClick={() => handleSelectionChange(speedDate.event_speed_date_id, false)} > No </button>
                             </div>
                           )}
                         </div>
@@ -192,9 +192,9 @@ const MySchedule = ({ event, currentRound }: MyScheduleProps) => {
                 );
               })}
               {attendeeSelectionError && (
-                <div role="alert" className="mt-3 alert alert-danger alert-dismissible">
+                <div className="mt-3 alert alert-danger alert-dismissible" role="alert">
                   {attendeeSelectionError}
-                  <button type="button" className="btn-close" aria-label="Close" onClick={() => setAttendeeSelectionError(null)} />
+                  <button className="btn-close" type="button" aria-label="Close" onClick={() => setAttendeeSelectionError(null)} />
                 </div>
               )}
               {event.status !== 'Completed' && (

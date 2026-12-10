@@ -272,15 +272,15 @@ const ProfilePage = () => {
           <div className="d-flex align-items-center gap-2">
             {isEditing ? (
               <>
-                <button type="button" aria-label="Save profile changes" onClick={handleSubmit} disabled={!hasChanges || loading} className="border rounded px-3 py-2 btn btn-outline-secondary" >
+                <button className="border rounded px-3 py-2 btn btn-outline-secondary" type="button" aria-label="Save profile changes" onClick={handleSubmit} disabled={!hasChanges || loading} >
                   <i className="fa-solid fa-check" aria-hidden="true" />
                 </button>
-                <button type="button" aria-label="Stop editing profile" onClick={handleStopEditing} className="border rounded px-3 py-2 btn btn-outline-secondary" >
+                <button className="border rounded px-3 py-2 btn btn-outline-secondary" type="button" aria-label="Stop editing profile" onClick={handleStopEditing} >
                   <i className="fa-solid fa-xmark" aria-hidden="true" />
                 </button>
               </>
             ) : (
-              <button type="button" aria-label="Edit profile" onClick={() => { setIsEditing(true); setMessage(null); setError(null); }} className="border rounded px-3 py-2 btn btn-outline-secondary" >
+              <button className="border rounded px-3 py-2 btn btn-outline-secondary" type="button" aria-label="Edit profile" onClick={() => { setIsEditing(true); setMessage(null); setError(null); }} >
                 <i className="fa-solid fa-pen" aria-hidden="true" />
               </button>
             )}
@@ -288,15 +288,15 @@ const ProfilePage = () => {
         </div>
       </div>
       {message && (
-        <div role="alert" className="mb-3 alert alert-success alert-dismissible">
+        <div className="mb-3 alert alert-success alert-dismissible" role="alert">
           {message}
-          <button type="button" className="btn-close" aria-label="Close" onClick={() => setMessage(null)} />
+          <button className="btn-close" type="button" aria-label="Close" onClick={() => setMessage(null)} />
         </div>
       )}
       {error && (
-        <div role="alert" className="mb-3 alert alert-danger alert-dismissible">
+        <div className="mb-3 alert alert-danger alert-dismissible" role="alert">
           {error}
-          <button type="button" className="btn-close" aria-label="Close" onClick={() => setError(null)} />
+          <button className="btn-close" type="button" aria-label="Close" onClick={() => setError(null)} />
         </div>
       )}
       <div className="rounded card">
@@ -335,14 +335,14 @@ const ProfilePage = () => {
           ) : (
             <div className="d-flex flex-column gap-3">
               {readOnlyRows.map((row) => (
-                <div key={row.label} className="border rounded px-3 py-1 bg-body-tertiary">
+                <div className="border rounded px-3 py-1 bg-body-tertiary" key={row.label}>
                   <p className="d-block text-body-secondary mb-0 small">{row.label}</p>
                   <p className="fw-medium mb-0">{row.value || 'Not provided'}</p>
                 </div>
               ))}
               <label className="d-flex bg-body-tertiary align-items-center justify-content-between px-3 py-2 border rounded">
                 <p className="fw-semibold mb-0">Dark Mode</p>
-                <input type="checkbox" checked={mode === 'dark'} onChange={toggleColorMode} className="form-check-input" />
+                <input className="form-check-input" type="checkbox" checked={mode === 'dark'} onChange={toggleColorMode} />
               </label>
             </div>
           )}
@@ -366,7 +366,7 @@ const ProfilePage = () => {
             ) : organizerOverview.length ? (
               <div className="table-responsive">
                 <table className="table table-sm align-middle mb-0">
-                  <thead><tr><th scope="col">Organizer email</th><th scope="col" className="text-end">Events</th><th scope="col" className="text-end">Ticket sales</th><th scope="col" className="text-end">Organizer transfer</th><th scope="col" className="text-end">SAS net after Stripe</th></tr></thead>
+                  <thead><tr><th scope="col">Organizer email</th><th className="text-end" scope="col">Events</th><th className="text-end" scope="col">Ticket sales</th><th className="text-end" scope="col">Organizer transfer</th><th className="text-end" scope="col">SAS net after Stripe</th></tr></thead>
                   <tbody>{organizerOverview.map((organizer: any) => (
                     <tr key={organizer.organizer_id}>
                       <td>{organizer.organizer_email}</td>
@@ -389,11 +389,11 @@ const ProfilePage = () => {
             <div className="d-flex align-items-center justify-content-between gap-2">
               <p className="fw-bold fs-5 mb-0">Billing</p>
               {user?.role_id === 3 ? (
-                <a href={'https://dashboard.stripe.com'} target="_blank" rel="noopener noreferrer" className="btn btn-link btn-sm">
+                <a className="btn btn-link btn-sm" href={'https://dashboard.stripe.com'} target="_blank" rel="noopener noreferrer">
                   Open Stripe<span className="ms-2">{<i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />}</span>
                 </a>
               ) : (
-                <button type="button" onClick={handleOpenStripeDashboard} disabled={stripeDashboardLoading} className="btn btn-link btn-sm">
+                <button className="btn btn-link btn-sm" type="button" onClick={handleOpenStripeDashboard} disabled={stripeDashboardLoading}>
                   {stripeDashboardLoading ? 'Opening...' : 'Open Stripe'}
                   <span className="ms-2">{<i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />}</span>
                 </button>
@@ -405,7 +405,7 @@ const ProfilePage = () => {
               <>
                 <div className="d-flex flex-wrap gap-3">
                   {billingHighlights.map((item) => (
-                    <div key={item.label} className="flex-grow-1 border rounded px-3 py-3">
+                    <div className="flex-grow-1 border rounded px-3 py-3" key={item.label}>
                       <p className="d-block text-body-secondary text-uppercase mb-1 small">{item.label}</p>
                       <p className="fw-semibold mb-0">{item.value}</p>
                     </div>
@@ -415,7 +415,7 @@ const ProfilePage = () => {
                   <div className="d-flex flex-column gap-2">
                     <p className="fw-bold mb-0 small">Recent Billing Activity</p>
                     {ownBilling.recent_activity.map((activity: any, index: number) => (
-                      <div key={`${activity.created_at || activity.event_name}-${index}`} className="border rounded px-3 py-3">
+                      <div className="border rounded px-3 py-3" key={`${activity.created_at || activity.event_name}-${index}`}>
                         <p className="fw-semibold mb-0 small">{activity.event_name}</p>
                         <p className="text-body-secondary mb-0 small"> {activity.attendee_name} • ${activity.amount} </p>
                         <p className="text-body-secondary mb-0 small"> Payment {activity.payment_status} | Registration {activity.registration_status} </p>
@@ -430,7 +430,7 @@ const ProfilePage = () => {
       )}
 
       <div className="d-flex justify-content-start mt-3">
-        <button type="button" onClick={handleLogout} className="w-100 rounded-pill px-3 fw-semibold btn btn-outline-secondary">Log out</button>
+        <button className="w-100 rounded-pill px-3 fw-semibold btn btn-outline-secondary" type="button" onClick={handleLogout}>Log out</button>
       </div>
     </div>
   );

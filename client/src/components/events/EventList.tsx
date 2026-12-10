@@ -320,8 +320,8 @@ const EventList = () => {
       return (
         <div className="d-flex flex-column gap-2 align-items-start w-100">
           <span className={'align-self-start badge rounded-pill text-bg-' + 'warning'.replace('error', 'danger')}>{'Waitlisted'}</span>
-          {event.status === 'Registration Open' && (event.walkin_allowed || (hasCapacity && hasGenderCapacity)) && <button type="button" onClick={() => handleSignUpClick(event.id)} className="w-100 align-self-start btn btn-primary"> Sign Up </button>}
-          <button type="button" onClick={() => handleCancelClick(event.id)} className="align-self-start btn btn-outline-danger btn-sm">
+          {event.status === 'Registration Open' && (event.walkin_allowed || (hasCapacity && hasGenderCapacity)) && <button className="w-100 align-self-start btn btn-primary" type="button" onClick={() => handleSignUpClick(event.id)}> Sign Up </button>}
+          <button className="align-self-start btn btn-outline-danger btn-sm" type="button" onClick={() => handleCancelClick(event.id)}>
             <span className="me-2">{<i className="fa-solid fa-circle-xmark" aria-hidden="true" />}</span>Leave Waitlist
           </button>
         </div>
@@ -332,7 +332,7 @@ const EventList = () => {
     if (isUserRegistered && registrationStatus !== 'Waitlisted' && event.status !== 'Completed' && event.status !== 'In Progress') {
       if (registrationStatus === 'Checked In') return null;
       return (
-        <button type="button" onClick={() => handleCancelClick(event.id)} className="btn btn-outline-danger btn-sm">
+        <button className="btn btn-outline-danger btn-sm" type="button" onClick={() => handleCancelClick(event.id)}>
           <span className="me-2">{<i className="fa-solid fa-circle-xmark" aria-hidden="true" />}</span>Cancel Registration
         </button>
       );
@@ -343,7 +343,7 @@ const EventList = () => {
 
     if (event.status === 'Registration Open' && isUserNotRegisteredOrWaitlisted) {
       return (
-        <button type="button" onClick={() => handleSignUpClick(event.id)} className="w-100 align-self-start btn btn-primary"> Sign Up </button>
+        <button className="w-100 align-self-start btn btn-primary" type="button" onClick={() => handleSignUpClick(event.id)}> Sign Up </button>
       );
     }
 
@@ -362,7 +362,7 @@ const EventList = () => {
 
     return eventToEdit?.id !== event.id ? (
         <>
-        <button type="button" onClick={() => setExpandedEventControls(isExpanded ? null : event.id)} className="btn btn-link text-body text-decoration-none text-start w-100 mt-2 p-0 d-flex align-items-center justify-content-between" >
+        <button className="btn btn-link text-body text-decoration-none text-start w-100 mt-2 p-0 d-flex align-items-center justify-content-between" type="button" onClick={() => setExpandedEventControls(isExpanded ? null : event.id)} >
           <div className="d-flex align-items-center gap-2">
             <i className="fa-solid fa-gear text-body-secondary" style={{fontSize: "13px"}} />
             <p className="text-body-secondary mb-0 small">Event Controls</p>
@@ -376,11 +376,11 @@ const EventList = () => {
 
         <div hidden={!isExpanded}>
           <div className="mt-2 d-flex flex-column gap-2">
-            <button type="button" onClick={() => { setSelectedEventForRegisteredUsers(event); setViewRegisteredUsersDialogOpen(true); }} className={(isMobile ? `py-2 ` : ``) + `rounded btn btn-outline-primary btn-sm w-100 mt-1 py-1`} ><span className="me-2">{<i className="fa-solid fa-square-check"></i>}</span>Check In Attendees</button>
-            {Number(event.price_per_person) > 0 && event.status === 'Registration Open' && <button type="button" onClick={() => { setSelectedEventForWalkIn(event); setWalkInDialogOpen(true); }} className={(isMobile ? `py-2 ` : ``) + `rounded btn btn-outline-primary btn-sm w-100 py-1`}><span className="me-2"><i className="fa-solid fa-user-plus" /></span>Add Walk-in Attendee</button>}
-            {!!event.waitlist_count && <button type="button" onClick={() => { setSelectedEventForWaitlistUsers(event); setViewWaitlistDialogOpen(true); }} className={(isMobile ? `py-2 ` : ``) + `rounded btn btn-outline-primary btn-sm w-100 py-1`} ><span className="me-2">{<i className="fa-solid fa-list" aria-hidden="true" />}</span>View Waitlist</button>}
-            {(event.status === 'In Progress' || event.status === 'Completed') && (<button type="button" onClick={() => { setSelectedEventForAllSchedules(event); setViewAllSchedulesDialogOpen(true); }} className={(isMobile ? `py-2 ` : ``) + `rounded btn btn-outline-primary btn-sm w-100 py-1`} ><span className="me-2">{<i className="fa-solid fa-eye" aria-hidden="true" />}</span>View All Pairings</button>)}
-            <button type="button" onClick={() => (event.status === 'In Progress' ? setEventToRegenerate(event) : handleStartEventClick(event))} disabled={event.status === 'Completed'} className={(isMobile ? `py-2 ` : ``) + `rounded btn btn-outline-primary btn-sm w-100 py-1`} ><span className="me-2">{<i className="fa-solid fa-play" aria-hidden="true" />}</span>{event.status === 'In Progress' ? 'Re-generate Pairings' : 'Generate Pairings'}</button>
+            <button className={(isMobile ? `py-2 ` : ``) + `rounded btn btn-outline-primary btn-sm w-100 mt-1 py-1`} type="button" onClick={() => { setSelectedEventForRegisteredUsers(event); setViewRegisteredUsersDialogOpen(true); }} ><span className="me-2">{<i className="fa-solid fa-square-check"></i>}</span>Check In Attendees</button>
+            {Number(event.price_per_person) > 0 && event.status === 'Registration Open' && <button className={(isMobile ? `py-2 ` : ``) + `rounded btn btn-outline-primary btn-sm w-100 py-1`} type="button" onClick={() => { setSelectedEventForWalkIn(event); setWalkInDialogOpen(true); }}><span className="me-2"><i className="fa-solid fa-user-plus" /></span>Add Walk-in Attendee</button>}
+            {!!event.waitlist_count && <button className={(isMobile ? `py-2 ` : ``) + `rounded btn btn-outline-primary btn-sm w-100 py-1`} type="button" onClick={() => { setSelectedEventForWaitlistUsers(event); setViewWaitlistDialogOpen(true); }} ><span className="me-2">{<i className="fa-solid fa-list" aria-hidden="true" />}</span>View Waitlist</button>}
+            {(event.status === 'In Progress' || event.status === 'Completed') && (<button className={(isMobile ? `py-2 ` : ``) + `rounded btn btn-outline-primary btn-sm w-100 py-1`} type="button" onClick={() => { setSelectedEventForAllSchedules(event); setViewAllSchedulesDialogOpen(true); }} ><span className="me-2">{<i className="fa-solid fa-eye" aria-hidden="true" />}</span>View All Pairings</button>)}
+            <button className={(isMobile ? `py-2 ` : ``) + `rounded btn btn-outline-primary btn-sm w-100 py-1`} type="button" onClick={() => (event.status === 'In Progress' ? setEventToRegenerate(event) : handleStartEventClick(event))} disabled={event.status === 'Completed'} ><span className="me-2">{<i className="fa-solid fa-play" aria-hidden="true" />}</span>{event.status === 'In Progress' ? 'Re-generate Pairings' : 'Generate Pairings'}</button>
           </div>
         </div>
       </>
@@ -521,7 +521,7 @@ const EventList = () => {
     const actionButtons = renderActionButtons(event);
     const isEditing = eventToEdit?.id === event.id;
     return (
-      <div key={event.id} className="col-12">
+      <div className="col-12" key={event.id}>
         <div className="rounded card">
           <div className="p-3 p-sm-4 card-body">
             <div className="d-flex justify-content-between align-items-start mb-2">
@@ -532,10 +532,10 @@ const EventList = () => {
                     <input className="form-control" name="name" value={editEventForm.name || ''} onChange={handleEditEventFormChange} required />
                   </label>
                   <div className="col text-end">
-                    <button type="button" onClick={handleCancelEditEvent} className="border rounded p-2 btn btn-outline-secondary" >
+                    <button className="border rounded p-2 btn btn-outline-secondary" type="button" onClick={handleCancelEditEvent} >
                       <i className="fa-solid fa-xmark" aria-hidden="true" />
                     </button>
-                    <button type="button" onClick={handleUpdateEvent} disabled={editEventSaving} className="border rounded p-2 btn btn-outline-secondary" >
+                    <button className="border rounded p-2 btn btn-outline-secondary" type="button" onClick={handleUpdateEvent} disabled={editEventSaving} >
                       <i className="fa-solid fa-check" aria-hidden="true" />
                     </button>
                   </div>
@@ -585,7 +585,7 @@ const EventList = () => {
                     <label className="col-12 col-sm-6"><span className="form-label small">Address</span><input className="form-control" name="address" value={editEventForm.address || ''} onChange={handleEditEventFormChange} /></label>
                     <label className="col-6 col-sm-6"><span className="form-label small">Max Capacity</span><input className="form-control" name="max_capacity" type="number" value={editEventForm.max_capacity || ''} onChange={handleEditEventFormChange} min={0} /></label>
                     <label className="col-6 col-sm-6"><span className="form-label small">Price Per Person</span><input className="form-control" name="price_per_person" type="number" value={editEventForm.price_per_person || '0'} onChange={handleEditEventFormChange} min={0} step="0.01" /></label>
-                    <label className="col-12 form-check ms-1"><input type="checkbox" checked={Boolean(editEventForm.enforce_gender_balance)} onChange={(e) => setEditEventForm((prev) => ({ ...prev, enforce_gender_balance: e.target.checked }))} className="form-check-input" /><span className="form-check-label ms-1">Enforce 60/40 gender balance</span></label>
+                    <label className="col-12 form-check ms-1"><input className="form-check-input" type="checkbox" checked={Boolean(editEventForm.enforce_gender_balance)} onChange={(e) => setEditEventForm((prev) => ({ ...prev, enforce_gender_balance: e.target.checked }))} /><span className="form-check-label ms-1">Enforce 60/40 gender balance</span></label>
                   </div>
                 ) : (
                   <>
@@ -625,7 +625,7 @@ const EventList = () => {
               <li>Personal information</li>
               <li>Bank account information</li>
             </ol>
-            <button type="button" onClick={handleConnectOnboarding} className="btn btn-outline-primary w-100"> {hasStartedStripeSetup ? 'Finish Stripe Setup' : 'Continue to Stripe Setup'} </button>
+            <button className="btn btn-outline-primary w-100" type="button" onClick={handleConnectOnboarding}> {hasStartedStripeSetup ? 'Finish Stripe Setup' : 'Continue to Stripe Setup'} </button>
           </div>
         </div>
       );
@@ -638,30 +638,30 @@ const EventList = () => {
       <Modal onClose={(_, reason) => { if (reason !== 'backdropClick') closeProfilePreferences(); }} size="" open={showProfilePreferences || showIncompleteProfilePreferences} >
         <div className="d-flex align-items-center justify-content-between gap-3 modal-header fw-semibold">
           <span className="fw-bold mb-0">{showIncompleteProfilePreferences ? 'Complete your profile' : 'Preferences'}</span>
-          <button type="button" onClick={closeProfilePreferences} className="text-body btn btn-link btn-sm"> Skip </button>
+          <button className="text-body btn btn-link btn-sm" type="button" onClick={closeProfilePreferences}> Skip </button>
         </div>
         <div className="modal-body overflow-y-auto">
           {preferencesError && (
-            <div role="alert" className="mb-3 alert alert-danger"> {preferencesError} </div>
+            <div className="mb-3 alert alert-danger" role="alert"> {preferencesError} </div>
           )}
           <p className="text-body-secondary mb-3 small">Your answers will not determine how many dates you go on.</p>
           <ProfilePreferences values={profilePreferences} editable onChange={(field, value) => setProfilePreferences((prev) => ({ ...prev, [field]: value }))} />
-          <button type="button" onClick={handleSaveProfilePreferences} disabled={preferencesSaving} className="mt-5 btn btn-primary w-100"> {preferencesSaving ? 'Saving...' : 'Done'} </button>
+          <button className="mt-5 btn btn-primary w-100" type="button" onClick={handleSaveProfilePreferences} disabled={preferencesSaving}> {preferencesSaving ? 'Saving...' : 'Done'} </button>
         </div>
       </Modal>
       <div className="container content-medium">
         {errorMessage && (
-          <div role="alert" className="mb-3 alert alert-danger alert-dismissible">
+          <div className="mb-3 alert alert-danger alert-dismissible" role="alert">
             {errorMessage}
-            <button type="button" className="btn-close" aria-label="Close" onClick={() => setErrorMessage(null)} />
+            <button className="btn-close" type="button" aria-label="Close" onClick={() => setErrorMessage(null)} />
           </div>
         )}
         <div className="d-flex justify-content-start align-items-start mb-3 flex-column gap-2">
           <h1 className="fw-bold mb-0">Events</h1>
           <div className="d-flex gap-2 align-items-center flex-wrap">
-            <button type="button" onClick={() => setActiveView('my')} className={`btn rounded-pill ${activeView === 'my' ? 'btn-primary' : 'btn-outline-secondary'}`} > My </button>
-            <button type="button" onClick={() => setActiveView('all')} className={`btn rounded-pill ${activeView === 'all' ? 'btn-primary' : 'btn-outline-secondary'}`} > All </button>
-            <button type="button" onClick={() => setActiveView('create')} className={`btn rounded-pill ${activeView === 'create' ? 'btn-primary' : 'btn-outline-secondary'}`} > Create </button>
+            <button className={`btn rounded-pill ${activeView === 'my' ? 'btn-primary' : 'btn-outline-secondary'}`} type="button" onClick={() => setActiveView('my')} > My </button>
+            <button className={`btn rounded-pill ${activeView === 'all' ? 'btn-primary' : 'btn-outline-secondary'}`} type="button" onClick={() => setActiveView('all')} > All </button>
+            <button className={`btn rounded-pill ${activeView === 'create' ? 'btn-primary' : 'btn-outline-secondary'}`} type="button" onClick={() => setActiveView('create')} > Create </button>
           </div>
         </div>
         {activeView === 'create' && renderCreateTab()}
@@ -677,7 +677,7 @@ const EventList = () => {
 
             {(activeView !== 'my' || pastEvents.length > 0 || userHasAnyRegistrations) && (
               <div className="mt-4 rounded overflow-hidden">
-                <button type="button" aria-expanded={pastEventsOpen} onClick={() => setPastEventsOpen((prev) => !prev)} className="btn btn-link text-body text-decoration-none text-start w-100 px-3 py-3 d-flex align-items-center justify-content-between">
+                <button className="btn btn-link text-body text-decoration-none text-start w-100 px-3 py-3 d-flex align-items-center justify-content-between" type="button" aria-expanded={pastEventsOpen} onClick={() => setPastEventsOpen((prev) => !prev)}>
                   <h6 className="fw-semibold mb-0">Past Events</h6>
                   {pastEventsOpen ? (
                     <i className="fa-solid fa-chevron-up" aria-hidden="true" />
@@ -728,8 +728,8 @@ const EventList = () => {
             </div>
           </div>
           <div className="modal-footer">
-            <button type="button" onClick={() => setIsTableConfigOpen(false)} className="btn btn-link"> Cancel </button>
-            <button type="button" onClick={handleTableConfigSubmit} className="btn btn-primary"> Next </button>
+            <button className="btn btn-link" type="button" onClick={() => setIsTableConfigOpen(false)}> Cancel </button>
+            <button className="btn btn-primary" type="button" onClick={handleTableConfigSubmit}> Next </button>
           </div>
         </Modal>
         {/* Start Event Confirmation Dialog */}

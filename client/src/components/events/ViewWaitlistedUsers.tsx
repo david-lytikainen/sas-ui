@@ -98,9 +98,9 @@ const ViewWaitlistedUsers = ({ open, event, onClose }: ViewWaitlistedUsersProps)
       <div className="modal-header fw-semibold">{event?.name} - Waitlisted Users</div>
       <div className="p-0 p-sm-2 modal-body overflow-y-auto">
         {errorMessage && (
-          <div role="alert" className="mb-3 alert alert-danger alert-dismissible">
+          <div className="mb-3 alert alert-danger alert-dismissible" role="alert">
             {errorMessage}
-            <button type="button" className="btn-close" aria-label="Close" onClick={() => setErrorMessage(null)} />
+            <button className="btn-close" type="button" aria-label="Close" onClick={() => setErrorMessage(null)} />
           </div>
         )}
         {waitlistedUsers.length > 0 ? (
@@ -164,12 +164,12 @@ const ViewWaitlistedUsers = ({ open, event, onClose }: ViewWaitlistedUsersProps)
       <div className="d-flex justify-content-between px-3 py-3 modal-footer">
         <div>
           {canManageUsers && waitlistedUsers.length > 0 && (
-            <button type="button" onClick={handleExport} className="btn btn-outline-primary">
+            <button className="btn btn-outline-primary" type="button" onClick={handleExport}>
               <span className="me-2">{<i className="fa-solid fa-download" aria-hidden="true" />}</span>Export CSV
             </button>
           )}
         </div>
-        <button type="button" onClick={onClose} className="btn btn-link"> Close </button>
+        <button className="btn btn-link" type="button" onClick={onClose}> Close </button>
       </div>
     </Modal>
   );

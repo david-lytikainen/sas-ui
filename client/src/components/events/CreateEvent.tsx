@@ -175,7 +175,7 @@ const CreateEvent = ({ createdEventCount, onCreated, onError }: CreateEventProps
           <div className="col-12 mt-3">
             <label className="form-check">
               {
-                <input type="checkbox" checked={createForm.enforce_gender_balance} onChange={handleCheckboxChange} name="enforce_gender_balance" className="form-check-input" />
+                <input className="form-check-input" type="checkbox" checked={createForm.enforce_gender_balance} onChange={handleCheckboxChange} name="enforce_gender_balance" />
               }
               <span className="form-check-label">{'Enforce 60/40 gender balance'}</span>
             </label>
@@ -184,7 +184,7 @@ const CreateEvent = ({ createdEventCount, onCreated, onError }: CreateEventProps
         </div>
       </div>
       <div className="p-2 d-block card-footer d-flex flex-wrap">
-        <button type="button" onClick={handleCreateEvent} disabled={isCreateDisabled} className="py-2 btn btn-primary w-100"> Create Event </button>
+        <button className="py-2 btn btn-primary w-100" type="button" onClick={handleCreateEvent} disabled={isCreateDisabled}> Create Event </button>
       </div>
     </div>
   );

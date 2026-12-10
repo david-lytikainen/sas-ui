@@ -75,7 +75,7 @@ const AddWalkInAttendee = ({ open, event, onClose }: AddWalkInAttendeeProps) => 
     <Modal onClose={onClose} open={open}>
       <div className="modal-header fw-semibold">Add Walk-in Attendee</div>
       <div className="modal-body overflow-y-auto">
-        {errorMessage && <div role="alert" className="mb-3 alert alert-danger">{errorMessage}</div>}
+        {errorMessage && <div className="mb-3 alert alert-danger" role="alert">{errorMessage}</div>}
         {addedFirstName ? (
           <div className="py-1">
             <div className="w-100 text-center">
@@ -96,7 +96,7 @@ const AddWalkInAttendee = ({ open, event, onClose }: AddWalkInAttendeeProps) => 
             {search.trim() && (
               <div className="list-group mt-2" role="listbox" aria-label="Matching users">
                 {users.map((candidate) => (
-                  <button type="button" role="option" aria-selected={selectedUser?.id === candidate.id} key={candidate.id} onClick={() => setSelectedUser(candidate)} className={`list-group-item list-group-item-action text-start ${selectedUser?.id === candidate.id ? 'active' : ''}`}>
+                  <button className={`list-group-item list-group-item-action text-start ${selectedUser?.id === candidate.id ? 'active' : ''}`} type="button" role="option" aria-selected={selectedUser?.id === candidate.id} key={candidate.id} onClick={() => setSelectedUser(candidate)}>
                     {candidate.first_name} {candidate.last_name} ({candidate.email})
                   </button>
                 ))}
@@ -108,8 +108,8 @@ const AddWalkInAttendee = ({ open, event, onClose }: AddWalkInAttendeeProps) => 
         )}
       </div>
       <div className="modal-footer d-flex flex-column flex-sm-row">
-        <button type="button" onClick={onClose} className="btn btn-link w-100">{addedFirstName ? 'Done' : 'Cancel'}</button>
-        {!addedFirstName && <button type="button" onClick={addSelectedUser} disabled={!selectedUser || saving} className="btn btn-primary w-100">{saving ? 'Adding…' : selectedUser ? `Let ${selectedUser.first_name} Sign up` : 'Select a user'}</button>}
+        <button className="btn btn-link w-100" type="button" onClick={onClose}>{addedFirstName ? 'Done' : 'Cancel'}</button>
+        {!addedFirstName && <button className="btn btn-primary w-100" type="button" onClick={addSelectedUser} disabled={!selectedUser || saving}>{saving ? 'Adding…' : selectedUser ? `Let ${selectedUser.first_name} Sign up` : 'Select a user'}</button>}
       </div>
     </Modal>
   );

@@ -33,7 +33,7 @@ const Modal = ({ open, onClose, children, size = '' }: ModalProps) => {
   if (!open) return null;
   return createPortal(
     <>
-      <div ref={ref} className="modal fade show d-block" role="dialog" tabIndex={-1} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(event, 'backdropClick'); }}>
+      <div className="modal fade show d-block" ref={ref} role="dialog" tabIndex={-1} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(event, 'backdropClick'); }}>
         <div className={`modal-dialog modal-dialog-centered modal-dialog-scrollable ${size ? `modal-${size}` : ''}`}>
           <div className="modal-content">{children}</div>
         </div>

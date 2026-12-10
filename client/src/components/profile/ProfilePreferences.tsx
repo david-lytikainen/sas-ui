@@ -44,7 +44,7 @@ const ProfilePreferences = ({ values, onChange, editable = false, savedFields = 
           {question.options.map((option) => {
             const saved = savedFields[question.field] === option.value;
             const selected = values[question.field] === option.value;
-            return <button key={option.value} type="button" disabled={!editable} aria-label={`${option.label}${saved ? ', saved' : ''}`} aria-pressed={selected} onClick={() => onChange?.(question.field, selected ? null : option.value, option.value)} className={`btn rounded-pill flex-fill px-1 ${saved ? 'btn-outline-success' : selected ? 'btn-primary' : 'btn-outline-secondary'}`} >{saved ? <i className="fa-solid fa-check" aria-hidden="true" /> : option.label}</button>;
+            return <button className={`btn rounded-pill flex-fill px-1 ${saved ? 'btn-outline-success' : selected ? 'btn-primary' : 'btn-outline-secondary'}`} key={option.value} type="button" disabled={!editable} aria-label={`${option.label}${saved ? ', saved' : ''}`} aria-pressed={selected} onClick={() => onChange?.(question.field, selected ? null : option.value, option.value)} >{saved ? <i className="fa-solid fa-check" aria-hidden="true" /> : option.label}</button>;
           })}
         </div>
         <div className="d-flex justify-content-between text-body-secondary small px-2">

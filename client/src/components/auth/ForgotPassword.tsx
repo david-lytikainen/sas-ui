@@ -37,13 +37,13 @@ const ForgotPassword = () => {
         <h2 className="text-center fw-bold mb-0">Forgot Password</h2>
         {success ? (
           <div hidden={!success}>
-            <div role="alert" className="w-100 mt-2 mb-2 py-1 alert alert-success"> {success} </div>
+            <div className="w-100 mt-2 mb-2 py-1 alert alert-success" role="alert"> {success} </div>
           </div>
         ) : (
           <>
             {error && (
               <div hidden={!error}>
-                <div role="alert" className="w-100 mb-2 py-1 alert alert-danger"> {error} </div>
+                <div className="w-100 mb-2 py-1 alert alert-danger" role="alert"> {error} </div>
               </div>
             )}
             <form onSubmit={handleSubmit}>
@@ -53,11 +53,11 @@ const ForgotPassword = () => {
                   <input className="form-control" required id="email" name="email" autoComplete="email" autoFocus value={email} onChange={handleChange} type="email" />
                 </label>
               </div>
-              <button type="submit" disabled={loading || !!success} className="mt-3 mb-2 btn btn-primary w-100"> {loading ? 'Sending...' : 'Send Reset Link'} </button>
+              <button className="mt-3 mb-2 btn btn-primary w-100" type="submit" disabled={loading || !!success}> {loading ? 'Sending...' : 'Send Reset Link'} </button>
             </form>
           </>
         )}
-        <RouterLink to="/login" className="mt-1 btn btn-link btn-sm w-100"> Remembered your password? Login </RouterLink>
+        <RouterLink className="mt-1 btn btn-link btn-sm w-100" to="/login"> Remembered your password? Login </RouterLink>
       </div>
     </div>
   );

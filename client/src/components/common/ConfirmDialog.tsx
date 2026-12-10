@@ -28,8 +28,8 @@ const ConfirmDialog = ({
       <div>{children}</div>
     </div>
     <div className="modal-footer">
-      <button type="button" onClick={onCancel} className="btn btn-link"> {cancelLabel} </button>
-      <button type="button" onClick={onConfirm} className={`btn btn-${confirmColor === 'error' ? 'danger' : confirmColor}`}> {confirmLabel} </button>
+      <button className="btn btn-link" type="button" onClick={onCancel}> {cancelLabel} </button>
+      <button className={`btn btn-${confirmColor === 'error' ? 'danger' : confirmColor}`} type="button" onClick={onConfirm}> {confirmLabel} </button>
     </div>
   </Modal>
 );

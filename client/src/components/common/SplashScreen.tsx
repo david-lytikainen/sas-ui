@@ -24,7 +24,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ type }) => {
   return (
     <div className="splash position-fixed top-0 start-0 w-100 h-100 bg-body text-center">
       {trail.map((style, index) => (
-        <animated.span key={index} className="d-inline-block text-primary fs-1 fw-semibold" style={{ ...style, marginRight: chars[index] === ' ' ? '0.25em' : '0' }} > {chars[index]} </animated.span>
+        <animated.span className="d-inline-block text-primary fs-1 fw-semibold" key={index} style={{ ...style, marginRight: chars[index] === ' ' ? '0.25em' : '0' }} > {chars[index]} </animated.span>
       ))}
     </div>
   );

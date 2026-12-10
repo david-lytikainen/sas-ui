@@ -292,13 +292,13 @@ const EventTimer = ({ eventId, isAdmin, isCheckedIn = false, eventStatus = 'In P
       <p className="text-center text-body-secondary mb-0">Event Finished</p>
     ) : (
       <div className="d-flex justify-content-center align-items-center gap-3">
-        <button type="button" className="btn btn-outline-secondary" onClick={handleBackRound} disabled={isInactive && currentRound <= 1} aria-label={isBreakTime ? 'Restart this round' : 'Restart round or go to previous round'} title={isBreakTime ? 'Restart this round' : 'Restart round or go to previous round'} >
+        <button className="btn btn-outline-secondary" type="button" onClick={handleBackRound} disabled={isInactive && currentRound <= 1} aria-label={isBreakTime ? 'Restart this round' : 'Restart round or go to previous round'} title={isBreakTime ? 'Restart this round' : 'Restart round or go to previous round'} >
           <i className="fa-solid fa-backward-step" aria-hidden="true" />
         </button>
-        <button type="button" className={`btn btn-lg ${isActive ? 'btn-warning' : 'btn-primary'}`} onClick={handlePrimaryControl} aria-label={isActive ? 'Pause round' : isPaused ? 'Resume round' : startLabel} title={isActive ? 'Pause round' : isPaused ? 'Resume round' : startLabel} >
+        <button className={`btn btn-lg ${isActive ? 'btn-warning' : 'btn-primary'}`} type="button" onClick={handlePrimaryControl} aria-label={isActive ? 'Pause round' : isPaused ? 'Resume round' : startLabel} title={isActive ? 'Pause round' : isPaused ? 'Resume round' : startLabel} >
           <i className={`fa-solid ${isActive ? 'fa-pause' : 'fa-play'}`} aria-hidden="true" />
         </button>
-        <button type="button" className="btn btn-outline-secondary" onClick={handleForwardControl} disabled={!isActive} aria-label="Skip to break" title="Skip to break" >
+        <button className="btn btn-outline-secondary" type="button" onClick={handleForwardControl} disabled={!isActive} aria-label="Skip to break" title="Skip to break" >
           <i className="fa-solid fa-forward-step" aria-hidden="true" />
         </button>
       </div>
@@ -321,7 +321,7 @@ const EventTimer = ({ eventId, isAdmin, isCheckedIn = false, eventStatus = 'In P
             <div className={`col-4 fs-2 text-center fw-semibold text-${tone}`}>{mainTime}</div>
             <div className="col-4 text-end">
               {!isActive && !isPaused && (
-                <button type="button" className="btn btn-outline-secondary" onClick={openSettingsDialog} aria-label="Timer settings" title="Settings">
+                <button className="btn btn-outline-secondary" type="button" onClick={openSettingsDialog} aria-label="Timer settings" title="Settings">
                   <i className="fa-solid fa-gear" aria-hidden="true" />
                 </button>
               )}
@@ -349,15 +349,15 @@ const EventTimer = ({ eventId, isAdmin, isCheckedIn = false, eventStatus = 'In P
           <label className="form-label" htmlFor="round-duration-slider">
             Round Duration: <span className="text-primary">{formatTime(newDuration)}</span>
           </label>
-          <input id="round-duration-slider" className="form-range" type="range" value={newDuration} min={30} max={600} step={30} onChange={(e) => setNewDuration(Number(e.target.value))} />
+          <input className="form-range" id="round-duration-slider" type="range" value={newDuration} min={30} max={600} step={30} onChange={(e) => setNewDuration(Number(e.target.value))} />
           <label className="form-label mt-3" htmlFor="break-duration-slider">
             Break Duration: <span className="text-primary">{formatTime(newBreakDuration)}</span>
           </label>
-          <input id="break-duration-slider" className="form-range" type="range" value={newBreakDuration} min={15} max={600} step={15} onChange={(e) => setNewBreakDuration(Number(e.target.value))} />
+          <input className="form-range" id="break-duration-slider" type="range" value={newBreakDuration} min={15} max={600} step={15} onChange={(e) => setNewBreakDuration(Number(e.target.value))} />
         </div>
         <div className="modal-footer">
-          <button type="button" className="btn btn-link" onClick={() => setIsSettingsOpen(false)}> Cancel </button>
-          <button type="button" className="btn btn-primary" onClick={handleUpdateDuration}> Save Settings </button>
+          <button className="btn btn-link" type="button" onClick={() => setIsSettingsOpen(false)}> Cancel </button>
+          <button className="btn btn-primary" type="button" onClick={handleUpdateDuration}> Save Settings </button>
         </div>
       </Modal>
     </div>

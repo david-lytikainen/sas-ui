@@ -11,8 +11,8 @@ const AuthRedirect: React.FC<AuthRedirectProps> = ({ children }) => {
 
   if (loading) {
     return (
-      <div data-testid="auth-loading" className="d-flex justify-content-center align-items-center min-vh-100">
-        <div role="status" className="spinner-border spinner-border-sm">
+      <div className="d-flex justify-content-center align-items-center min-vh-100" data-testid="auth-loading">
+        <div className="spinner-border spinner-border-sm" role="status">
           <span className="visually-hidden">Loading...</span>
         </div>
       </div>

@@ -167,7 +167,7 @@ const ViewAllSchedules = ({ open, event, onClose }: ViewAllSchedulesProps) => {
   };
 
   const renderSortableHeader = (key: string, label: string) => (
-    <th scope="col" aria-sort={sortConfig?.key === key ? sortConfig.direction : 'none'}><button type="button" className="btn btn-link text-body text-decoration-none p-0" onClick={() => handleSort(key)}>
+    <th scope="col" aria-sort={sortConfig?.key === key ? sortConfig.direction : 'none'}><button className="btn btn-link text-body text-decoration-none p-0" type="button" onClick={() => handleSort(key)}>
       <div className="d-flex align-items-center">
         <strong>{label}</strong>
         {sortConfig?.key === key && <span className="ms-1">{sortConfig.direction === 'ascending' ? '↑' : '↓'}</span>}
@@ -196,15 +196,15 @@ const ViewAllSchedules = ({ open, event, onClose }: ViewAllSchedulesProps) => {
                 </label>
               </div>
               {canExportSchedules && (
-                <button type="button" onClick={handleExportSchedules} className="text-nowrap btn btn-outline-primary">
+                <button className="text-nowrap btn btn-outline-primary" type="button" onClick={handleExportSchedules}>
                   <span className="me-2">{<i className="fa-solid fa-download" aria-hidden="true" />}</span>Export CSV
                 </button>
               )}
             </div>
             {selectionErrorMessage && (
-              <div role="alert" className="mb-3 mx-2 alert alert-danger alert-dismissible">
+              <div className="mb-3 mx-2 alert alert-danger alert-dismissible" role="alert">
                 {selectionErrorMessage}
-                <button type="button" className="btn-close" aria-label="Close" onClick={() => setSelectionErrorMessage(null)} />
+                <button className="btn-close" type="button" aria-label="Close" onClick={() => setSelectionErrorMessage(null)} />
               </div>
             )}
             <p className="text-body-secondary mb-2 px-2 small">Showing schedules for {Object.keys(filteredSchedules).length} users</p>
@@ -235,7 +235,7 @@ const ViewAllSchedules = ({ open, event, onClose }: ViewAllSchedulesProps) => {
         )}
       </div>
       <div className="modal-footer">
-        <button type="button" onClick={onClose} className="btn btn-link"> Close </button>
+        <button className="btn btn-link" type="button" onClick={onClose}> Close </button>
       </div>
     </Modal>
   );

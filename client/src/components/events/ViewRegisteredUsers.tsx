@@ -185,9 +185,9 @@ const ViewRegisteredUsers = ({ open, event, onClose }: ViewRegisteredUsersProps)
       <div className="modal-header fw-semibold">Registered Users</div>
       <div className="p-0 p-sm-2 modal-body overflow-y-auto">
         {errorMessage && (
-          <div role="alert" className="mb-3 alert alert-danger alert-dismissible">
+          <div className="mb-3 alert alert-danger alert-dismissible" role="alert">
             {errorMessage}
-            <button type="button" className="btn-close" aria-label="Close" onClick={() => setErrorMessage(null)} />
+            <button className="btn-close" type="button" aria-label="Close" onClick={() => setErrorMessage(null)} />
           </div>
         )}
         {registeredUsers.length > 0 ? (
@@ -200,10 +200,10 @@ const ViewRegisteredUsers = ({ open, event, onClose }: ViewRegisteredUsersProps)
               </div>
             </div>
             <div className="d-flex align-items-center mt-1 mb-3">
-              <button type="button" onClick={() => { setShowAllUsers(true); setShowCheckedInUsers(false); }} className={`btn ms-2 rounded-pill ${showAllUsers ? 'btn-primary' : 'btn-outline-secondary'}`}>
+              <button className={`btn ms-2 rounded-pill ${showAllUsers ? 'btn-primary' : 'btn-outline-secondary'}`} type="button" onClick={() => { setShowAllUsers(true); setShowCheckedInUsers(false); }}>
                 All
               </button>
-              <button type="button" onClick={() => { setShowAllUsers(false); setShowCheckedInUsers(true); }} className={`btn ms-2 rounded-pill ${showCheckedInUsers ? 'btn-primary' : 'btn-outline-secondary'}`}>
+              <button className={`btn ms-2 rounded-pill ${showCheckedInUsers ? 'btn-primary' : 'btn-outline-secondary'}`} type="button" onClick={() => { setShowAllUsers(false); setShowCheckedInUsers(true); }}>
                 Checked In
               </button>
               <p className="text-body-secondary small mb-0 ms-2"> Showing {visibleRegisteredUsers.length} of {registeredUsers.length} users </p>
@@ -240,7 +240,7 @@ const ViewRegisteredUsers = ({ open, event, onClose }: ViewRegisteredUsersProps)
                       {canManage && (
                         <td className="text-center">
                           {user.status !== 'Checked In' && (
-                            <button type="button" onClick={() => setUserToCheckIn(user)} disabled={checkingInUserId === user.id} className="text-nowrap btn btn-success btn-sm" > {checkingInUserId === user.id ? 'Checking In...' : 'Check In'} </button>
+                            <button className="text-nowrap btn btn-success btn-sm" type="button" onClick={() => setUserToCheckIn(user)} disabled={checkingInUserId === user.id} > {checkingInUserId === user.id ? 'Checking In...' : 'Check In'} </button>
                           )}
                         </td>
                       )}
@@ -269,16 +269,16 @@ const ViewRegisteredUsers = ({ open, event, onClose }: ViewRegisteredUsersProps)
         <div>
           {canExport && registeredUsers.length > 0 && (
             <div className="d-flex gap-2 flex-wrap">
-              <button type="button" onClick={handleEmailAttendees} className="btn btn-outline-primary">
+              <button className="btn btn-outline-primary" type="button" onClick={handleEmailAttendees}>
                 <span className="me-2">{<i className="fa-solid fa-envelope" aria-hidden="true" />}</span>Email attendees
               </button>
-              <button type="button" onClick={handleExport} className="btn btn-outline-primary">
+              <button className="btn btn-outline-primary" type="button" onClick={handleExport}>
                 <span className="me-2">{<i className="fa-solid fa-download" aria-hidden="true" />}</span>Export CSV
               </button>
             </div>
           )}
         </div>
-        <button type="button" onClick={onClose} className="btn btn-link"> Close </button>
+        <button className="btn btn-link" type="button" onClick={onClose}> Close </button>
       </div>
     </Modal>
   );

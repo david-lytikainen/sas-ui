@@ -58,12 +58,12 @@ const ResetPassword = () => {
         <h2 className="text-center mb-3 fw-bold">Set New Password</h2>
         {success ? (
           <div hidden={!success}>
-            <div role="alert" className="w-100 mb-2 alert alert-success"> {success} </div>
+            <div className="w-100 mb-2 alert alert-success" role="alert"> {success} </div>
           </div>
         ) : (
           <>
             <div hidden={!error}>
-              <div role="alert" className="w-100 mb-2 alert alert-danger"> {error} </div>
+              <div className="w-100 mb-2 alert alert-danger" role="alert"> {error} </div>
             </div>
             <form onSubmit={handleSubmit}>
               <div className="my-2 w-100">
@@ -73,7 +73,7 @@ const ResetPassword = () => {
                     <input className="form-control" required name="password" type={showPassword ? 'text' : 'password'} id="password" value={formData.password} onChange={handleChange} aria-invalid={!!error} />
                     {
                       <span className="input-group-text">
-                        <button type="button" aria-label="Show or hide password" onClick={() => setShowPassword(!showPassword)} className="btn btn-outline-secondary btn-sm" >
+                        <button className="btn btn-outline-secondary btn-sm" type="button" aria-label="Show or hide password" onClick={() => setShowPassword(!showPassword)} >
                           {showPassword ? (
                             <i className="fa-solid fa-eye-slash" aria-hidden="true" />
                           ) : (
@@ -92,7 +92,7 @@ const ResetPassword = () => {
                     <input className="form-control" required name="confirmPassword" type={showConfirmPassword ? 'text' : 'password'} id="confirmPassword" value={formData.confirmPassword} onChange={handleChange} aria-invalid={!!error} />
                     {
                       <span className="input-group-text">
-                        <button type="button" aria-label="Show or hide password" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="btn btn-outline-secondary btn-sm" >
+                        <button className="btn btn-outline-secondary btn-sm" type="button" aria-label="Show or hide password" onClick={() => setShowConfirmPassword(!showConfirmPassword)} >
                           {showConfirmPassword ? (
                             <i className="fa-solid fa-eye-slash" aria-hidden="true" />
                           ) : (
@@ -104,7 +104,7 @@ const ResetPassword = () => {
                   </span>
                 </label>
               </div>
-              <button type="submit" disabled={loading} className="mt-3 mb-2 btn btn-primary w-100"> {loading ? 'Resetting...' : 'Set New Password'} </button>
+              <button className="mt-3 mb-2 btn btn-primary w-100" type="submit" disabled={loading}> {loading ? 'Resetting...' : 'Set New Password'} </button>
             </form>
           </>
         )}
